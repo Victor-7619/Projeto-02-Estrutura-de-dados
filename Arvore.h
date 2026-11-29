@@ -40,7 +40,7 @@ Arv *criaArv() {
 }
 
 void inicializaHash(Eqp *hash[]){
-    for(int i = 0; i < 101; i++){
+    for(int i = 0; i < 43; i++){
         hash[i] = NULL;
     }
 }
@@ -75,18 +75,18 @@ char *printaGrav(int grav)
 
 //CADASTRO DE EQUIPAMENTO
 //hash
-int confereLista(Eqp *inicio,int codeEqp){
+Eqp *confereListaEqp(Eqp *inicio,int codeEqp){
     while(inicio != NULL){
         if(inicio -> codeEqp == codeEqp){
-            return 1;
+            return inicio;
         }
         inicio = inicio -> prox;
     }
-    return 0;
+    return NULL;
 }
 
 int funcHash(int code){
-    return code%101;
+    return code%43;
 }
 
 void insereHash(Eqp *hash[], Eqp *novo){
@@ -103,13 +103,10 @@ void insereHash(Eqp *hash[], Eqp *novo){
 
 
 //inserção de informações
-int confereNumIdemHash(Eqp *hash[], int code){
+Eqp *confereNumIdemHash(Eqp *hash[], int code){
     int pos = funcHash(code);
 
-    if(confereLista(hash[pos],code)){
-        return 1;
-    }
-    return 0;
+    return confereListaEqp(hash[pos],code);
 }
 
 void insereNumIdem(Eqp *hash[], Eqp *novo){
@@ -134,7 +131,7 @@ void insereNumIdem(Eqp *hash[], Eqp *novo){
         else
         {
             novo -> codeEqp = entrada;
-            if(confereNumIdemHash(hash,novo -> codeEqp))
+            if(confereNumIdemHash(hash,novo -> codeEqp) != NULL)
             {
                 verifica = 1;
                 printf("\n  [ERRO] Código já cadastrado.\n");
@@ -174,19 +171,18 @@ void editaInfoEqp(Eqp *hash[],Eqp *novo)
     {
         escolha = -1;
         printf("\n");
-        printf("  ╔══════════════════════════════════════════════════════╗\n");
-        printf("  ║                                                      ║\n");
-        printf("  ║             EDITAR DADOS DO EQUIPAMENTO              ║\n");
-        printf("  ║         Selecione o campo que deseja editar          ║\n");
-        printf("  ║                                                      ║\n");
-        printf("  ╠══════════════════════════════════════════════════════╣\n");
-        printf("  ║    [1]  Número de identificação                      ║\n");
-        printf("  ║    [2]  Nome (apelido)                               ║\n");
-        printf("  ╠══════════════════════════════════════════════════════╣\n");
-        printf("  ║    [0]  Retornar                                     ║\n");
-        printf("  ╚══════════════════════════════════════════════════════╝\n");
+        printf("  ┌──────────────────────────────────────────────────────┐\n");
+        printf("  │                                                      │\n");
+        printf("  │             EDITAR DADOS DO EQUIPAMENTO              │\n");
+        printf("  │         Selecione o campo que deseja editar          │\n");
+        printf("  │                                                      │\n");
+        printf("  ├──────────────────────────────────────────────────────┤\n");
+        printf("  │    [1] Número de identificação                       │\n");
+        printf("  │    [2] Nome (apelido)                                 │\n");
+        printf("  ├──────────────────────────────────────────────────────┤\n");
+        printf("  │    [0] Retornar                                       │\n");
+        printf("  └──────────────────────────────────────────────────────┘\n");
         printf("\n  >> Opção escolhida: ");
-
         scanf("%d",&escolha);
         limpar_buffer();
 
@@ -232,22 +228,22 @@ void cadastroEqp(Eqp *hash[]){
     do
     {
         verifica = 0;
-        escolha = -1;
+        escolha = 1;
 
         printf("\n");
-        printf("  ╔═══════════════════════════════════════════════════════╗\n");
-        printf("  ║                                                       ║\n");
-        printf("  ║                   NOVA INSERÇÃO                       ║\n");
-        printf("  ║         Confira os dados antes de confirmar           ║\n");
-        printf("  ║                                                       ║\n");
-        printf("  ╠═══════════════════════════════════════════════════════╣\n");
-        printf("  ║  Número  de identificação:%-28d║\n", novo -> codeEqp);
-        printf("  ║  Nome (apelido)       :  %-28s ║\n", novo -> nicknameEqp);
-        printf("  ╠═══════════════════════════════════════════════════════╣\n");
-        printf("  ║  [1]  Confirmar cadastro                              ║\n");
-        printf("  ║  [2]  Editar Informações do equipamento               ║\n");
-        printf("  ║  [3]  Cancelar cadastro                               ║\n");
-        printf("  ╚═══════════════════════════════════════════════════════╝\n");
+        printf("  ┌──────────────────────────────────────────────────────┐\n");
+        printf("  │                                                      │\n");
+        printf("  │                    NOVA INSERÇÃO                     │\n");
+        printf("  │         Confira os dados antes de confirmar          │\n");
+        printf("  │                                                      │\n");
+        printf("  ├──────────────────────────────────────────────────────┤\n");
+        printf("  │  Número de identificação: %-26d │\n", novo->codeEqp);
+        printf("  │  Nome (apelido)         : %-26s │\n", novo->nicknameEqp);
+        printf("  ├──────────────────────────────────────────────────────┤\n");
+        printf("  │  [1]  Confirmar cadastro                             │\n");
+        printf("  │  [2]  Editar informações do equipamento              │\n");
+        printf("  │  [3]  Cancelar cadastro                              │\n");
+        printf("  └──────────────────────────────────────────────────────┘\n");
         printf("\n  >> Opção escolhida: ");
         scanf("%d",&escolha);
         limpar_buffer();
@@ -362,7 +358,7 @@ void insereNumIdemInc(Arv *L, noArv *novo){
         verifica = 0;
 
         printf("\n  [01/03] NÚMERO DE IDENTIFICAÇÃO DO INCIDENTE\n");
-        printf("  > Informe o código (10 a 99: ");
+        printf("  > Informe o código (10 a 99): ");
 
         scanf("%d",&entrada);
         limpar_buffer();
@@ -395,7 +391,7 @@ void insereCodeEqp(Eqp *hash[], noArv *novo){
         verifica = 0;
 
         printf("\n  [02/03] NÚMERO DE IDENTIFICAÇÃO DO EQUIPAMENTO RELACIONADO\n");
-        printf("  > Informe o código (1000 a 9999: ");
+        printf("  > Informe o código (1000 a 9999): ");
 
         scanf("%d",&entrada);
         limpar_buffer();
@@ -409,7 +405,7 @@ void insereCodeEqp(Eqp *hash[], noArv *novo){
         else
         {
             novo -> codeEqpArv = entrada;
-            if(!confereNumIdemHash(hash,novo -> codeEqpArv))
+            if(confereNumIdemHash(hash,novo -> codeEqpArv) == NULL)
             {
                 verifica = 1;
                 printf("\n  [ERRO] Equipamento não encontrado.\n");
@@ -446,6 +442,16 @@ void insereGravLevel(noArv *novo){
 
 
 //Cadastro e edição
+
+int hashVazia(Eqp *hash[]){
+    for(int i = 0; i < 43; i++){
+        if(hash[i] != NULL){
+            return 0;
+        }
+    }
+    return 1;
+}
+
 void insereIDHash(Eqp *hash[],noArv *novo){
     IDs *novoID = (IDs*)malloc(sizeof(IDs));
     novoID -> prox = NULL;
@@ -471,26 +477,25 @@ void insereIDHash(Eqp *hash[],noArv *novo){
     }
 }
 
-void editaInfoInc(Eqp *hash[],Arv *L,noArv *novo)
-{
+void editaInfoInc(Eqp *hash[],Arv *L,noArv *novo){
     int escolha, verifica = 0;
 
     do
     {
         escolha = -1;
         printf("\n");
-        printf("  ╔══════════════════════════════════════════════════════╗\n");
-        printf("  ║                                                      ║\n");
-        printf("  ║              EDITAR DADOS DO INCIDENTE               ║\n");
-        printf("  ║         Selecione o campo que deseja editar          ║\n");
-        printf("  ║                                                      ║\n");
-        printf("  ╠══════════════════════════════════════════════════════╣\n");
-        printf("  ║    [1]  Número de identificação                      ║\n");
-        printf("  ║    [2]  Código do equipamento                        ║\n");
-        printf("  ║    [3]  Nível de gravidade                           ║\n");
-        printf("  ╠══════════════════════════════════════════════════════╣\n");
-        printf("  ║    [0]  Retornar                                     ║\n");
-        printf("  ╚══════════════════════════════════════════════════════╝\n");
+        printf("  ┌──────────────────────────────────────────────────────┐\n");
+        printf("  │                                                      │\n");
+        printf("  │              EDITAR DADOS DO INCIDENTE               │\n");
+        printf("  │         Selecione o campo que deseja editar          │\n");
+        printf("  │                                                      │\n");
+        printf("  ├──────────────────────────────────────────────────────┤\n");
+        printf("  │    [1]  Número de identificação                      │\n");
+        printf("  │    [2]  Código do equipamento                        │\n");
+        printf("  │    [3]  Nível de gravidade                           │\n");
+        printf("  ├──────────────────────────────────────────────────────┤\n");
+        printf("  │    [0]  Retornar                                     │\n");
+        printf("  └──────────────────────────────────────────────────────┘\n");
         printf("\n  >> Opção escolhida: ");
 
         scanf("%d",&escolha);
@@ -547,21 +552,21 @@ void cadastroInc(Eqp *hash[], Arv *L){
         escolha = -1;
 
         printf("\n");
-        printf("  ╔═══════════════════════════════════════════════════════╗\n");
-        printf("  ║                                                       ║\n");
-        printf("  ║                   NOVO INCIDENTE                      ║\n");
-        printf("  ║         Confira os dados antes de confirmar           ║\n");
-        printf("  ║                                                       ║\n");
-        printf("  ╠═══════════════════════════════════════════════════════╣\n");
-        printf("  ║  Número de identificação: %-28d║\n", novo -> numIdem);
-        printf("  ║  Código do equipamento  : %-28d║\n", novo -> codeEqpArv);
-        printf("  ║  Nível de gravidade     : %-28s║\n", printaGrav(novo -> gravLevel));
-        printf("  ╠═══════════════════════════════════════════════════════╣\n");
-        printf("  ║  [1]  Confirmar cadastro                              ║\n");
-        printf("  ║  [2]  Editar informações do incidente                 ║\n");
-        printf("  ║  [3]  Cancelar cadastro                               ║\n");
-        printf("  ╚═══════════════════════════════════════════════════════╝\n");
-        printf("\n  >> Opção escolhida: ");
+        printf("  ┌──────────────────────────────────────────────────────┐\n");
+        printf("  │                                                      │\n");
+        printf("  │                    NOVO INCIDENTE                    │\n");
+        printf("  │         Confira os dados antes de confirmar          │\n");
+        printf("  │                                                      │\n");
+        printf("  ├──────────────────────────────────────────────────────┤\n");
+        printf("  │  Número de identificação: %-26d │\n", novo->numIdem);
+        printf("  │  Código do equipamento  : %-26d │\n", novo->codeEqpArv);
+        printf("  │  Nível de gravidade     :  %-26s │\n", printaGrav(novo->gravLevel));
+        printf("  ├──────────────────────────────────────────────────────┤\n");
+        printf("  │  [1]  Confirmar cadastro                             │\n");
+        printf("  │  [2]  Editar informações do incidente                │\n");
+        printf("  │  [3]  Cancelar cadastro                              │\n");
+        printf("  └──────────────────────────────────────────────────────┘\n");
+
         scanf("%d",&escolha);
         limpar_buffer();
 
@@ -593,6 +598,542 @@ void cadastroInc(Eqp *hash[], Arv *L){
                 break;
         }
     }while(verifica == 1);
+}
+
+
+//CONSULTAR EQP E SEUS INCIDENTES
+noArv *buscaArv(Arv *L, int ID) {
+    noArv *aux = L -> raiz;
+
+    while(aux != NULL) {
+        if(aux -> numIdem != ID) {
+            if(aux -> numIdem < ID) {
+                aux = aux -> dir;
+            }
+            else {
+                aux = aux -> esq;
+            }
+        }
+        else {
+            return aux;
+        }
+    }
+    return NULL;
+}
+
+void imprimeHashIncs(Eqp *hash[], Arv *L){
+    int entrada;
+    Eqp *auxEqp;
+    IDs *auxList;
+    noArv *auxArv;
+
+    do
+    {
+        entrada = 1;
+
+        printf("\n  [02/03] NÚMERO DE IDENTIFICAÇÃO DO EQUIPAMENTO A SER BUSCADO \n");
+        printf("  > Informe o código (1000 a 9999): ");
+
+        scanf("%d",&entrada);
+        limpar_buffer();
+
+        if(entrada < 1000 || entrada > 9999)
+        {
+            auxEqp = NULL;
+            printf("\n  [ERRO] O código deve conter 4 dígitos.\n");
+        }
+        else
+        {
+            auxEqp = confereNumIdemHash(hash,entrada);
+
+            if(auxEqp == NULL)
+            {
+                printf("\n  [ERRO] Equipamento não encontrado.\n");
+            }
+        }
+        pause();
+    }while(auxEqp == NULL);
+
+    printf("\n");
+    printf("  ┌──────────────────────────────────────────────────────┐\n");
+    printf("  │                                                      │\n");
+    printf("  │               CONSULTA DE EQUIPAMENTO                │\n");
+    printf("  │                                                      │\n");
+    printf("  └──────────────────────────────────────────────────────┘\n");
+    printf("\n");
+
+    printf("  ┌──────────────────────────────────────────────────────┐\n");
+    printf("  │ Código do equipamento: %-29d │\n", auxEqp->codeEqp);
+    printf("  │ Nome do equipamento: %-31s │\n", auxEqp->nicknameEqp);
+    printf("  ├──────────────────────────────────────────────────────┤\n");
+    printf("  │               INCIDENTES RELACIONADOS                │\n");
+
+    if(auxEqp -> inicioID == NULL){
+        printf("  ├──────────────────────────────────────────────────────┤\n");
+        printf("  │                                                      │\n");
+        printf("  │            Nenhum incidente relacionado.             │\n");
+        printf("  │                                                      │\n");
+        printf("  └──────────────────────────────────────────────────────┘\n");
+    }
+    else{
+        printf("  ├───────────────────────────┬──────────────────────────┤\n");
+        printf("  │ %-25s │ %-24s │\n", "ID DO INCIDENTE", "GRAVIDADE");
+        printf("  ├───────────────────────────┼──────────────────────────┤\n");
+
+        auxList = auxEqp -> inicioID;
+
+        while(auxList != NULL){
+            auxArv = buscaArv(L, auxList -> ID);
+
+            printf("  │ %-25d │ %-24s │\n", auxArv -> numIdem, printaGrav(auxArv -> gravLevel));
+            auxList = auxList -> prox;
+        }
+        printf("  └───────────────────────────┴──────────────────────────┘\n");
+    }
+}
+
+void imprimeHash(Eqp *hash[], Arv *L) {
+    noArv *aux;
+    Eqp *auxEqp;
+    IDs *auxID;
+
+    printf("\n");
+    printf("  ┌──────────────────────────────────────────────────────┐\n");
+    printf("  │                                                      │\n");
+    printf("  │              EQUIPAMENTOS E INCIDENTES               │\n");
+    printf("  │                                                      │\n");
+    printf("  └──────────────────────────────────────────────────────┘\n");
+
+    for(int i = 0; i<43;i++) {
+            auxEqp = hash[i];
+            while(auxEqp != NULL) {
+
+            printf("\n");
+            printf("  ┌──────────────────────────────────────────────────────┐\n");
+            printf("  │ EQUIPAMENTO %04d - %-33s │\n", auxEqp->codeEqp, auxEqp->nicknameEqp);
+            printf("  ├───────────────────────────┬──────────────────────────┤\n");
+            printf("  │ %-25s │ %-24s │\n", "ID DO INCIDENTE", "GRAVIDADE");
+            printf("  ├───────────────────────────┼──────────────────────────┤\n");
+
+                    auxID = auxEqp->inicioID;
+
+                    if(auxID == NULL) {
+                        printf("  │ %-25s │ %-24s │\n", "Nenhum incidente", "-");
+                    }
+                    while(auxID != NULL) {
+                        aux = buscaArv(L, auxID -> ID);
+
+                        if(aux != NULL) {
+                            printf("  │ %-25d │ %-24s │\n", aux->numIdem, printaGrav(aux->gravLevel));
+
+                        }
+                        auxID = auxID->prox;
+                    }
+                        printf("  └───────────────────────────┴──────────────────────────┘\n");
+                auxEqp = auxEqp -> prox;
+            }
+    }
+}
+
+void escolhaBuscaOuTodos(Eqp *hash[], Arv *L){
+
+    int escolha, verifica = 0;
+
+    do{
+        escolha = 1;
+
+        printf("\n");
+        printf("  ┌──────────────────────────────────────────────────────┐\n");
+        printf("  │                                                      │\n");
+        printf("  │               CONSULTA DE EQUIPAMENTOS               │\n");
+        printf("  │                                                      │\n");
+        printf("  ├──────────────────────────────────────────────────────┤\n");
+        printf("  │ [1] Listar todos os equipamentos e incidentes        │\n");
+        printf("  │ [2] Buscar um equipamento e seus incidentes          │\n");
+        printf("  │                                                      │\n");
+        printf("  │ [0] Voltar ao menu anterior                          │\n");
+        printf("  └──────────────────────────────────────────────────────┘\n");
+        printf("\n  > Escolha uma opção: ");
+        scanf("%d",&escolha);
+        limpar_buffer();
+
+        pause();
+
+        switch(escolha){
+            case 1:
+                imprimeHash(hash,L);
+                pause();
+                break;
+
+            case 2:
+                imprimeHashIncs(hash,L);
+                pause();
+                break;
+
+            case 0:
+                verifica = 1;
+                break;
+
+            default:
+                printf("\n  [ERRO] Opção inválida. Escolha um valor entre 0 e 2.\n");
+                pause();
+                break;
+        }
+    }while(!verifica);
+}
+
+
+//IMPRESSÃO SOLICITAÇÃO E INCIDENTES
+
+void imprimeIncCresc(Arv *L) {
+    noArv *aux = L -> raiz;
+
+    if(aux == NULL) {
+        return;
+    }
+}
+
+void imprimeArvCresc(noArv *aux) {
+    if(aux == NULL) {
+        return;
+    }
+    imprimeArvCresc(aux->esq);
+
+    printf("  │ %-16d │ %-16d │ %-14s │\n", aux->numIdem, aux->codeEqpArv, printaGrav(aux->gravLevel));
+
+    imprimeArvCresc(aux->dir);
+}
+
+void imprimeTxtInci() {
+    printf("\n");
+    printf("  ┌──────────────────────────────────────────────────────┐\n");
+    printf("  │                                                      │\n");
+    printf("  │                INCIDENTES CADASTRADOS                │\n");
+    printf("  │                                                      │\n");
+    printf("  └──────────────────────────────────────────────────────┘\n");
+
+    printf("  ┌──────────────────┬──────────────────┬────────────────┐\n");
+    printf("  │ %-16s │ %-16s │ %-14s │\n", "ID DO INCIDENTE", "EQUIPAMENTO", "GRAVIDADE");
+    printf("  ├──────────────────┼──────────────────┼────────────────┤\n");
+}
+
+void VerincidentesVazio(Arv *L) {
+   if(L->raiz == NULL) {
+    printf("\n  [AVISO] Nenhum incidente cadastrado.\n");
+    }
+    else {
+        imprimeTxtInci();
+        imprimeArvCresc(L->raiz);
+        printf("  └──────────────────┴──────────────────┴────────────────┘\n");
+    }
+    pause();
+}
+
+// REMOVER INCIDENTES
+
+void removerIDhash(Eqp * hash[], int inc,int code) {
+
+    int pos = funcHash(code);
+    Eqp *aux = hash[pos];
+    IDs *seg;
+    IDs *ant;
+    int ver = 0;
+
+    while(aux != NULL && ver == 0) {
+        if(aux -> codeEqp == code) {
+            seg = aux -> inicioID;
+            ant = NULL;
+
+            while(seg != NULL && seg -> ID != inc) {
+                ant = seg;
+                seg = seg -> prox;
+            }
+            if(seg != NULL) {
+                if(ant == NULL) {
+                    aux -> inicioID = seg -> prox;
+                }
+                else {
+                    ant -> prox = seg -> prox;
+                }
+                free(seg);
+                ver = 1;
+            }
+        }
+        aux = aux -> prox;
+    }
+}
+
+noArv* remover_aux(noArv *pai, int num) {
+    if(pai == NULL) {
+        printf("\n  \n não encontrado");
+    }
+    else {
+        if(num > pai -> numIdem) {
+            pai -> dir = remover_aux(pai -> dir, num);
+        }
+        else {
+            if(num < pai -> numIdem) {
+                pai -> esq = remover_aux(pai -> esq, num);
+            }
+            else {
+                if (pai -> dir == NULL && pai -> esq == NULL)
+                {
+                    free(pai);
+                    pai  = NULL;
+                }
+                else {
+                    if(pai -> esq == NULL) {
+                        noArv *aux = pai;
+                        pai = pai -> dir;
+                        free(aux);
+                    }
+                    else {
+                        if(pai -> dir == NULL )
+                        {
+                            noArv *aux = pai;
+                            pai = pai -> esq;
+                            free(aux);
+                        }
+                        else {
+                            if(pai -> dir == NULL && pai -> esq == NULL) {
+                                free(pai);
+                                pai = NULL;
+                            }
+                            else {
+                                if(pai -> esq == NULL) {
+                                    noArv *aux = pai;
+                                    pai = pai -> dir;
+                                    free(aux);
+                                }
+                                else {
+                                    if(pai -> dir == NULL) {
+                                        noArv *aux = pai;
+                                        pai = pai -> esq;
+                                        free(aux);
+                                    }
+                                    else {
+                                        if( pai -> dir == NULL && pai -> esq == NULL)
+                                        {
+                                            free(pai);
+                                            pai = NULL;
+                                        }
+                                        else {
+                                            if(pai -> esq == NULL) {
+                                                noArv *aux = pai;
+                                                pai = pai -> dir;
+                                                free(aux);
+                                            }
+                                            else {
+                                                if(pai -> dir == NULL) {
+                                                    noArv*aux = pai;
+                                                    pai = pai -> esq;
+                                                    free(aux);
+                                                }
+                                                else {
+                                                    noArv *aux;
+                                                    aux = pai -> esq;
+                                                    while (aux -> dir != NULL){
+                                                        aux = aux -> dir;
+                                                    }
+                                                    pai -> numIdem = aux -> numIdem;
+                                                    aux -> numIdem = num;
+                                                    pai -> esq = remover_aux(pai -> esq, num);
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return pai;
+}
+
+Arv* removerInc(Arv *L, int num) {
+    L -> raiz = remover_aux(L -> raiz, num);
+    return L;
+}
+
+void chamarRemoc(Arv *L){
+    int num;
+    int escolha;
+
+    if(!arvVazia(L)) {
+        do{
+            printf("\n");
+            printf("  ╔══════════════════════════════════════════════════════╗\n");
+            printf("  ║                                                      ║\n");
+            printf("  ║                 REMOÇÃO DE INCIDENTE                 ║\n");
+            printf("  ║                                                      ║\n");
+            printf("  ╚══════════════════════════════════════════════════════╝\n");
+            printf("\n  >> Digite um código de incidente: ");
+            printf("\n  >> Digite 0 para sair: ");
+            scanf("%d",&num);
+            limpar_buffer();
+
+            if(num == 0) {
+                system("cls");
+                break;
+            }
+
+            if(confereNumIdemArv(L,num)) {
+                system("cls");
+                printf("\n");
+                printf("  ╔══════════════════════════════════════════════════════╗\n");
+                printf("  ║ Incidente: %-41d ║\n", num);
+                printf("  ╠══════════════════════════════════════════════════════╣\n");
+                printf("  ║ [1] Confirmar remoção  %-29d ║\n", num);
+                printf("  ║ [2] Cancelar remoção   %-29d ║\n", num);
+                printf("  ╚══════════════════════════════════════════════════════╝\n  ");
+                scanf("%d",&escolha);
+                limpar_buffer();
+
+                switch(escolha) {
+
+                    case 1:
+                        removerInc(L,num);
+                        printf("\n  >> Incidente removido com sucesso");
+                        pause();
+                        system("cls");
+                        break;
+
+                    case 2:
+                        printf("\n  >> Remoção cancelada");
+                        pause();
+                        system("cls");
+                        break;
+
+                    default:
+                        printf("\n  [ERRO] Opção inválida. Escolha um valor entre 1 e 2.\n");
+                        pause();
+                        break;
+                }
+
+            }
+            else {
+                printf("\n  >> Incidente não encontrado");
+                pause();
+            }
+
+        }while(1);
+    }
+    else {
+        printf("  ╔══════════════════════════════════════════════════════╗\n");
+        printf("  ║              NÃO HÁ INCIDENTES CADASTRADOS           ║\n");
+        printf("  ╚══════════════════════════════════════════════════════╝\n");
+        pause();
+    }
+}
+
+// REMOVER EQUIPAMENTOS
+
+void removerEqpHash(Eqp *hash[], Arv *L, int code) {
+
+    int pos = funcHash(code);
+    Eqp *seg = hash[pos];
+    Eqp *ant = NULL;
+    int inc;
+    int ver = 0;
+
+    while(seg != NULL && ver == 0) {
+        if(seg -> codeEqp == code) {
+            while(seg -> inicioID != NULL) {
+                inc = seg -> inicioID -> ID;
+                removerIDhash(hash, inc, code);
+                L = removerInc(L, inc);
+            }
+            if(ant == NULL) {
+                hash[pos] = seg -> prox;
+            }
+            else {
+                ant -> prox = seg -> prox;
+            }
+            free(seg);
+            ver = 1;
+        }
+        else {
+            ant = seg;
+            seg = seg -> prox;
+        }
+    }
+}
+
+void chamarReqp(Eqp *hash[],Arv *L) {
+    int num;
+    int escolha;
+
+    if(!hashVazia(hash)) {
+        do{
+            printf("\n");
+            printf("  ╔══════════════════════════════════════════════════════╗\n");
+            printf("  ║                                                      ║\n");
+            printf("  ║                REMOÇÃO DE EQUIPAMENTO                ║\n");
+            printf("  ║                                                      ║\n");
+            printf("  ╚══════════════════════════════════════════════════════╝\n");
+            printf("\n  >> Digite um códigode equipamento: ");
+            printf("\n  >> Digite 0 para sair: ");
+            scanf("%d",&num);
+            limpar_buffer();
+
+            if(num == 0) {
+                system("cls");
+                break;
+            }
+
+            if(num >= 1000 && num <= 9999 && confereNumIdemHash(hash,num)) {
+                system("cls");
+                printf("\n");
+                printf("  ╔══════════════════════════════════════════════════════╗\n");
+                printf("  ║ Equipamento: %-39d ║\n", num);
+                printf("  ╠══════════════════════════════════════════════════════╣\n");
+                printf("  ║ [1] Confirmar remoção                                ║\n");
+                printf("  ║ [2] Cancelar remoção                                 ║\n");
+                printf("  ╠══════════════════════════════════════════════════════╣\n");
+                printf("  ║ ! A remoção do equipamento também removerá           ║\n");
+                printf("  ║   todos os incidentes relacionados.                  ║\n");
+                printf("  ╚══════════════════════════════════════════════════════╝\n");;
+                printf("\n  >>");
+                scanf("%d",&escolha);
+                limpar_buffer();
+
+                switch(escolha) {
+
+                    case 1:
+                        removerEqpHash(hash, L, num);
+                        printf("\n  >> Equipamento removido com sucesso");
+                        pause();
+                        system("cls");
+                        break;
+
+                    case 2:
+                        printf("\n  >> Remoção cancelada");
+                        pause();
+                        system("cls");
+                        break;
+
+                    default:
+                        printf("\n  [ERRO] Opção inválida. Escolha um valor entre 1 e 2.\n");
+                        pause();
+                        break;
+                }
+            }
+            else {
+                printf("\n  >> Equipamento não encontrado");
+                pause();
+            }
+        }while(hashVazia(hash) == 0);
+
+    }
+    else {
+        printf("  ╔══════════════════════════════════════════════════════╗\n");
+        printf("  ║             NÃO HÁ EQUIPAMENTOS CADASTRADOS          ║\n");
+        printf("  ╚══════════════════════════════════════════════════════╝\n");
+        pause();
+    }
 }
 
 #endif // ARVORE_H_INCLUDED

@@ -901,7 +901,7 @@ noArv* remover_aux(noArv *pai, int num) {
             if(num < pai -> numIdem) {
                 pai -> esq = remover_aux(pai -> esq, num);
             }
-            else { /* achou o nó a ser removido*/
+            else {
                 if (pai -> dir == NULL && pai -> esq == NULL)
                 {
                     free(pai);
@@ -920,7 +920,7 @@ noArv* remover_aux(noArv *pai, int num) {
                             pai = pai -> esq;
                             free(aux);
                         }
-                        else { /* tem os dois filhos */
+                        else {
                             noArv *aux;
                             aux = pai -> esq;
                             while (aux -> dir != NULL){

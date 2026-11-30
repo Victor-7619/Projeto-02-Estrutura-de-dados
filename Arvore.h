@@ -58,8 +58,7 @@ void limpar_buffer(){
     while((c = getchar()) != '\n' && c != EOF);
 }
 
-char *printaGrav(int grav)
-{
+char *printaGrav(int grav) {
     switch (grav) {
         case 1:
             return "baixa";
@@ -72,6 +71,33 @@ char *printaGrav(int grav)
     }
 }
 
+void liberarArv(noArv *aux) {
+    if(aux != NULL) {
+        liberarArv(aux -> esq);
+        liberarArv(aux -> dir);
+        free(aux);
+    }
+}
+
+void liberarHash(Eqp *hash[]) {
+    Eqp *aux;
+    IDs *seg;
+
+    for(int i = 0; i < 43; i++) {
+        while(hash[i] != NULL) {
+            aux = hash[i];
+
+            while(aux -> inicioID != NULL) {
+                seg = aux -> inicioID;
+                aux -> inicioID = seg -> prox;
+                free(seg);
+            }
+
+            hash[i] = aux -> prox;
+            free(aux);
+        }
+    }
+}
 
 //CADASTRO DE EQUIPAMENTO
 //hash
@@ -875,11 +901,11 @@ noArv* remover_aux(noArv *pai, int num) {
             if(num < pai -> numIdem) {
                 pai -> esq = remover_aux(pai -> esq, num);
             }
-            else {
+            else { /* achou o nó a ser removido*/
                 if (pai -> dir == NULL && pai -> esq == NULL)
                 {
                     free(pai);
-                    pai  = NULL;
+                    pai = NULL;
                 }
                 else {
                     if(pai -> esq == NULL) {
@@ -894,56 +920,17 @@ noArv* remover_aux(noArv *pai, int num) {
                             pai = pai -> esq;
                             free(aux);
                         }
-                        else {
-                            if(pai -> dir == NULL && pai -> esq == NULL) {
-                                free(pai);
-                                pai = NULL;
+                        else { /* tem os dois filhos */
+                            noArv *aux;
+                            aux = pai -> esq;
+                            while (aux -> dir != NULL){
+                                aux = aux -> dir;
                             }
-                            else {
-                                if(pai -> esq == NULL) {
-                                    noArv *aux = pai;
-                                    pai = pai -> dir;
-                                    free(aux);
-                                }
-                                else {
-                                    if(pai -> dir == NULL) {
-                                        noArv *aux = pai;
-                                        pai = pai -> esq;
-                                        free(aux);
-                                    }
-                                    else {
-                                        if( pai -> dir == NULL && pai -> esq == NULL)
-                                        {
-                                            free(pai);
-                                            pai = NULL;
-                                        }
-                                        else {
-                                            if(pai -> esq == NULL) {
-                                                noArv *aux = pai;
-                                                pai = pai -> dir;
-                                                free(aux);
-                                            }
-                                            else {
-                                                if(pai -> dir == NULL) {
-                                                    noArv*aux = pai;
-                                                    pai = pai -> esq;
-                                                    free(aux);
-                                                }
-                                                else {
-                                                    noArv *aux;
-                                                    aux = pai -> esq;
-                                                    while (aux -> dir != NULL){
-                                                        aux = aux -> dir;
-                                                    }
-                                                    pai -> numIdem = aux -> numIdem;
-                                                    aux -> numIdem = num;
-                                                    pai -> esq = remover_aux(pai -> esq, num);
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
+                            pai -> numIdem = aux -> numIdem;
+                            pai -> codeEqpArv = aux -> codeEqpArv;
+                            pai -> gravLevel = aux -> gravLevel;
+                            aux -> numIdem = num;
+                            pai -> esq = remover_aux(pai -> esq, num);
                         }
                     }
                 }
@@ -958,7 +945,7 @@ Arv* removerInc(Arv *L, int num) {
     return L;
 }
 
-void chamarRemoc(Arv *L){
+void chamarRemoc(Arv *L, Eqp *hash[]){
     int num;
     int escolha;
 
@@ -995,6 +982,7 @@ void chamarRemoc(Arv *L){
                 switch(escolha) {
 
                     case 1:
+                        removerIDhash(hash, num, buscaArv(L, num)->codeEqpArv);
                         removerInc(L,num);
                         printf("\n  >> Incidente removido com sucesso");
                         pause();
@@ -1019,7 +1007,7 @@ void chamarRemoc(Arv *L){
                 pause();
             }
 
-        }while(1);
+        }while(!arvVazia(L));
     }
     else {
         printf("  ╔══════════════════════════════════════════════════════╗\n");

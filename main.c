@@ -48,7 +48,7 @@ void menu(Arv *L, Eqp *hash[]){
 
             case 5:
                 pause();
-                chamarRemoc(L);
+                chamarRemoc(L, hash);
                 break;
 
             case 6:
@@ -211,6 +211,9 @@ int main(){
     insereDadosTeste(L, hash);
 
     menu(L,hash);
+    liberarArv(L -> raiz);
+    free(L);
+    liberarHash(hash);
 
     return 0;
 }
